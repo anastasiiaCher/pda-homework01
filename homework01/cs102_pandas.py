@@ -1,6 +1,6 @@
 import pandas as pd
 import re
-from typing import Tuple
+from typing import Tuple, Optional
 
 
 # Задача 1
@@ -12,7 +12,7 @@ def filter_fsuir_students(data: pd.DataFrame) -> Tuple[int, int, pd.DataFrame]:
 
 
 # Задача 2
-def find_homonymous_students(df: pd.DataFrame) -> Tuple[bool, int, pd.Series, str]:
+def find_homonymous_students(df: pd.DataFrame) -> Tuple[bool, int, pd.Series, Optional[str]]:
     surname_counts = df["surname"].value_counts()
     homonym_surnames = surname_counts[surname_counts > 1].index
 
@@ -86,7 +86,7 @@ def most_popular_name(data: pd.DataFrame) -> Tuple[str, str, str, int, float]:
 
     group_row = same_name[same_name["группа"] == name_group].iloc[0]
     faculty = group_row["факультет"]
-    course = group_row["курс"]
+    course = int(str(group_row["курс"]).split("-")[0])
 
     ratio = round(len(same_name) / len(data), 2)
 
@@ -124,8 +124,15 @@ def highest_avg_grade_faculty(data: pd.DataFrame) -> Tuple[str, str, int]:
 
 # Задача 9
 def find_consecutive_students(data: pd.DataFrame) -> pd.DataFrame:
-    
-    pass
+    sorted_data = data.sort_values("ису").reset_index(drop=True)
+
+    for i in range(len(sorted_data) - 4):
+        students = sorted_data.iloc[i:i + 5]
+
+        if students["ису"].diff().iloc[1:].eq(1).all():
+            return students
+
+    return sorted_data.iloc[0:0]
 
 
 if __name__ == "__main__":
