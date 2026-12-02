@@ -132,13 +132,13 @@ if __name__ == "__main__":
     data = pd.read_csv("isu_fake_data.csv")
 
     def split_fio(fio: str):
-    if pd.isna(fio):
-        return pd.Series([None, None, None])
-    parts = fio.strip().split()
-    surname = parts[0] if len(parts) > 0 else None
-    name = parts[1] if len(parts) > 1 else None
-    patronym = " ".join(parts[2:]) if len(parts) > 2 else None
-    return pd.Series([surname, name, patronym])
+        if pd.isna(fio):
+            return pd.Series([None, None, None])
+        parts = fio.strip().split()
+        surname = parts[0] if len(parts) > 0 else None
+        name = parts[1] if len(parts) > 1 else None
+        patronym = " ".join(parts[2:]) if len(parts) > 2 else None
+        return pd.Series([surname, name, patronym])
 
     data[["surname", "name", "patronim"]] = data["фио"].apply(split_fio)
     
